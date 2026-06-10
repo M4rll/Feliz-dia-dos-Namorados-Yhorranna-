@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Princesa ❤️</title>
+    <style>
+        /* ================= ESTILOS GERAIS (CSS) ================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #120524;
+            color: #f3e8ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        /* ================= TELA INICIAL ================= */
+        #tela-inicial {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #2a085c 0%, #0f031e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), visibility 1s;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .decoracao-fundo {
+            position: absolute;
+            font-size: 2.5rem;
+            color: #7c3aed;
+            opacity: 0.2;
+            animation: flutuarLento 6s infinite ease-in-out;
+            user-select: none;
+        }
+        .dec1 { top: 15%; left: 15%; animation-delay: 0s; }
+        .dec2 { top: 20%; right: 15%; animation-delay: 1.5s; }
+        .dec3 { bottom: 20%; left: 20%; animation-delay: 3s; }
+        .dec4 { bottom: 15%; right: 20%; animation-delay: 4.5s; }
+
+        @keyframes flutuarLento {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50% { transform: translateY(-15px) rotate(10deg) scale(1.1); }
+        }
+
+        .mensagem-misteriosa {
+            color: #c084fc;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            max-width: 280px;
+            animation: pulsarSutil 2s infinite ease-in-out;
+        }
+
+        @keyframes pulsarSutil {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        #btn-principal {
+            background: linear-gradient(135deg, #8b5cf6, #d946ef);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+            transition: transform 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        #btn-principal:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.8);
+        }
+
+        /* ================= TELA DA SURPRESA ================= */
+        #conteudo-principal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            display: none;
+        }
+
+        #conteudo-principal.visivel {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #e879f9;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(232, 121, 249, 0.3);
+        }
+
+        .texto-introducao {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #c084fc;
+            font-weight: 300;
+        }
+
+        .area-cupons {
+            margin-bottom: 50px;
+        }
+
+        .cupom-card {
+            background-color: #230b42;
+            border: 2px dashed #a78bfa;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            min-height: 120px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .cupom-card:active {
+            transform: scale(0.98);
+        }
+
+        .cobertura {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4c1d95, #2563eb);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+
+        .cobertura span {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #f3e8ff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .cobertura-icone {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            animation: vibrar 2s infinite ease-in-out;
+        }
+
+        @keyframes vibrar {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .conteudo-revelado {
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+        }
+
+        .cupom-titulo {
+            font-size: 1.3rem;
+            color: #f472b6;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .cupom-descricao {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #e9d5ff;
+            font-style: italic;
+        }
+
+        .cupom-card.aberto .cobertura {
+            opacity: 0;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        .cupom-card.aberto .conteudo-revelado {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ================= CARTA DE AMOR EM TEXTO ================= */
+        .carta-amor {
+            background: rgba(35, 11, 66, 0.4);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            margin-bottom: 40px;
+            text-align: justify;
+        }
+
+        .carta-amor p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #e2d5f8;
+            margin-bottom: 15px;
+        }
+
+        .assinatura-container {
+            text-align: center;
+            margin-top: 50px;
+            padding-bottom: 40px;
+        }
+
+        .titulo-final {
+            font-size: 1.8rem;
+            color: #f43f5e;
+            text-shadow: 0 0 20px rgba(244, 63, 94, 0.6);
+            line-height: 1.4;
+            animation: pulsarFinal 1.5s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulsarFinal {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .heart-particle {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #d946ef;
+            opacity: 0.8;
+            animation: subirERotacionar 4s linear forwards;
+            pointer-events: none;
+        }
+
+        @keyframes subirERotacionar {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart-container"></div>
+
+    <div id="tela-inicial">
+        <div class="decoracao-fundo dec1">💜</div>
+        <div class="decoracao-fundo dec2">✨</div>
+        <div class="decoracao-fundo dec3">💖</div>
+        <div class="decoracao-fundo dec4">🔮</div>
+
+        <p class="mensagem-misteriosa">Eu fiz um pequeno portal mágico especialmente para você...</p>
+        <button id="btn-principal" onclick="iniciarSurpresa()">Aperte-me ✨</button>
+    </div>
+
+    <div id="conteudo-principal">
+        <header>
+            <h1>Para Minha Princesa 💜</h1>
+            <p class="texto-introducao">Como nesta sexta-feira não poderei te dar um abraço apertado pessoalmente, preparei alguns presentes simbólicos para você resgatar assim que estivermos juntinhos. Toque em cada caixinha para abrir!</p>
+        </header>
+
+        <main class="area-cupons">
+            <div class="cupom-card" onclick="revelarCupom(this)">
+                <div class="cobertura">
+                    <div class="cobertura-icone">🎁</div>
+                    <span>Abrir Presente 1</span>
+                </div>
+                <div class="conteudo-revelado">
+                    <p class="cupom-titulo">🎫 Vale um Jantar Especial</p>
+                    <p class="cupom-descricao">"Este cupom te dá direito a uma noite incrível no seu restaurante favorito, com tudo o que você tiver direito a escolher, por minha conta!"</p>
+                </div>
+            </div>
+
+            <div class="cupom-card" onclick="revelarCupom(this)">
+                <div class="cobertura">
+                    <div class="cobertura-icone">🍿</div>
+                    <span>Abrir Presente 2</span>
+                </div>
+                <div class="conteudo-revelado">
+                    <p class="cupom-titulo">🎬 Vale Noite de Filmes</p>
+                    <p class="cupom-descricao">"Uma noite inteiramente dedicada aos filmes que você quiser assistir, com direito a baldes de pipoca, doces e cafuné sem limite."</p>
+                </div>
+            </div>
+
+            <div class="cupom-card" onclick="revelarCupom(this)">
+                <div class="cobertura">
+                    <div class="cobertura-icone">🍦</div>
+                    <span>Abrir Presente 3</span>
+                </div>
+                <div class="conteudo-revelado">
+                    <p class="cupom-titulo">🍦 Vale Pausa Pro Sorvete</p>
+                    <p class="cupom-descricao">"Para aqueles dias cansativos, um passeio calmo de mãos dadas no fim de tarde para tomar sorvete e esquecer de qualquer problema!"</p>
+                </div>
+            </div>
+        </main>
+
+        <section class="carta-amor">
+            <p>Minha linda, eu queria muito estar pertinho de você neste dia especial, mas saiba que mesmo longe meu coração está completamente com você.</p>
+            <p>Obrigado por iluminar meus dias, pelas risadas bobas que só a gente entende e por ser essa namorada maravilhosa que me enche de orgulho constantemente. Cada segundo com você vale a pena.</p>
+            <p>Estou contando as horas para podermos comemorar essa data do nosso jeitinho!</p>
+        </section>
+
+        <div class="assinatura-container">
+            <h2 class="titulo-final">Feliz Dia dos Namorados, minha princesa! ❤️</h2>
+        </div>
+    </div>
+
+    <script>
+        function criarCoracoes() {
+            const container = document.getElementById('heart-container');
+            const simbolos = ['💜', '💖', '❤️', '🌸', '✨'];
+            
+            for (let i = 0; i < 12; i++) {
+                const coracao = document.createElement('div');
+                coracao.classList.add('heart-particle');
+                coracao.innerText = symbols = simbolos[Math.floor(Math.random() * simbolos.length)];
+                coracao.style.left = Math.random() * 100 + 'vw';
+                coracao.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                coracao.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+                
+                container.appendChild(coracao);
+                
+                setTimeout(() => {
+                    coracao.remove();
+                }, 4000);
+            }
+        }
+
+        function iniciarSurpresa() {
+            const telaInicial = document.getElementById('tela-inicial');
+            const conteudoPrincipal = document.getElementById('conteudo-principal');
+
+            criarCoracoes();
+            setInterval(criarCoracoes, 1500);
+
+            telaInicial.style.opacity = '0';
+            telaInicial.style.visibility = 'hidden';
+
+            setTimeout(() => {
+                conteudoPrincipal.style.display = 'block';
+                setTimeout(() => {
+                    conteudoPrincipal.classList.add('visivel');
+                }, 50);
+            }, 800);
+        }
+
+        function revelarCupom(card) {
+            if (!card.classList.contains('aberto')) {
+                card.classList.add('aberto');
+                criarCoracoes();
+            }
+        }
+    </script>
+</body>
+</html>
